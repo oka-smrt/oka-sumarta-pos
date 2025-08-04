@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OKA SUMARTA STORE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            width: 400px;
+            text-align: center;
+        }
+
+        .login-card h1 {
+            color: #4a5568;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Main App */
+        .app-header {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .app-title {
+            color: #4a5568;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-role {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .connection-status {
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .status-online {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .status-offline {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .btn-logout {
+            background: #e53e3e;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 15px;
+            padding: 5px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #718096;
+            transition: all 0.3s;
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* POS Screen */
+        .pos-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 20px;
+            height: 70vh;
+        }
+
+        .product-search {
+            margin-bottom: 15px;
+        }
+
+        .product-search input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            overflow-y: auto;
+            padding: 10px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            max-height: calc(70vh - 60px);
+        }
+
+        .product-card {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .product-card.out-of-stock {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .product-price {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .product-stock {
+            color: #718096;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .product-stock.low {
+            color: #f6ad55;
+            font-weight: 600;
+        }
+
+        .product-stock.out {
+            color: #e53e3e;
+            font-weight: 600;
+        }
+
+        .cart-panel {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            max-height: 300px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .cart-item-price {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .qty-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .qty-input {
+            width: 50px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 5px;
+        }
+
+        .btn-remove {
+            background: #e53e3e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .cart-total {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .total-final {
+            font-size: 20px;
+            font-weight: 700;
+            color: #667eea;
+            border-top: 2px solid #e2e8f0;
+            padding-top: 10px;
+        }
+
+        .btn-checkout {
+            background: #38a169;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-checkout:hover {
+            background: #2f855a;
+            transform: translateY(-2px);
+        }
+
+        .btn-checkout:disabled {
+            background: #a0aec0;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Product Management */
+        .product-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 10px;
+        }
+
+        .product-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .product-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .product-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .product-table tr:hover {
+            background: #f7fafc;
+        }
+
+        .btn-edit, .btn-delete {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+
+        .btn-edit {
+            background: #3182ce;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #e53e3e;
+            color: white;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 500px;
+            max-width: 90%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #4a5568;
+        }
+
+        .close {
+            color: #718096;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: #4a5568;
+        }
+
+        /* Receipt */
+        .receipt {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px dashed #4a5568;
+            padding-bottom: 20px;
+        }
+
+        .store-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 5px 0;
+        }
+
+        .receipt-total {
+            border-top: 2px dashed #4a5568;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Utilities */
+        .text-center { text-align: center; }
+        .mt-20 { margin-top: 20px; }
+        .mb-20 { margin-bottom: 20px; }
+        .hidden { display: none; }
+
+        /* Alert */
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .alert-success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+
+        .alert-error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #fc8181;
+        }
+
+        .alert-warning {
+            background: #fef5e7;
+            color: #744210;
+            border: 1px solid #f6d55c;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #7c3aed;
+        }
+
+        .spinner {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid #7c3aed;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .pos-layout {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+            
+            .product-grid {
+                height: 300px;
+            }
+            
+            .cart-panel {
+                margin-top: 20px;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .product-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <h1>🏪 OKA SUMARTA STORE</h1>
+            <div id="loginAlert"></div>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Masukkan username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Masukkan password" required>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="login()" id="loginBtn">Masuk</button>
+            <div class="mt-20 text-center">
+                <p style="color: #718096; font-size: 14px;">Demo Users:</p>
+                <p style="color: #4a5568; font-size: 12px;">
+                    owner/owner123, admin/admin123, kasir/kasir123
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="container hidden">
+        <!-- Header -->
+        <div class="app-header">
+            <h1 class="app-title">🏪 OKA SUMARTA STORE</h1>
+            <div class="user-info">
+                <span id="connectionStatus" class="connection-status status-offline">🔴 Offline</span>
+                <span id="currentUser">Admin</span>
+                <span id="userRole" class="user-role">Pemilik Toko</span>
+                <button class="btn-logout" onclick="logout()">Keluar</button>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('pos')">💰 Kasir</button>
+            <button class="nav-tab" onclick="showSection('products')" id="productsTab">📦 Produk</button>
+            <button class="nav-tab" onclick="showSection('inventory')" id="inventoryTab">📊 Inventori</button>
+            <button class="nav-tab" onclick="showSection('reports')" id="reportsTab">📈 Laporan</button>
+            <button class="nav-tab" onclick="showSection('shift')" id="shiftTab">🔄 Shift</button>
+        </div>
+
+        <!-- Global Alert -->
+        <div id="globalAlert"></div>
+
+        <!-- POS Section -->
+        <div id="posSection" class="content-section active">
+            <div class="pos-layout">
+                <div>
+                    <h3 style="margin-bottom: 15px; color: #4a5568;">Pilih Produk</h3>
+                    <div class="product-search">
+                        <input type="text" id="productSearchInput" placeholder="🔍 Cari produk..." oninput="filterProducts()">
+                    </div>
+                    <div class="product-grid" id="productGrid">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            Memuat produk...
+                        </div>
+                    </div>
+                </div>
+                <div class="cart-panel">
+                    <div class="cart-header">🛒 Keranjang Belanja</div>
+                    <div class="cart-items" id="cartItems">
+                        <div class="text-center" style="color: #718096; padding: 40px;">
+                            Keranjang kosong
+                        </div>
+                    </div>
+                    <div class="cart-total" id="cartTotal" style="display: none;">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">Rp 0</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Pajak (10%):</span>
+                            <span id="tax">Rp 0</span>
+                        </div>
+                        <div class="total-row total-final">
+                            <span>Total:</span>
+                            <span id="total">Rp 0</span>
+                        </div>
+                    </div>
+                    <button class="btn-checkout" onclick="checkout()" disabled id="checkoutBtn">
+                        Proses Pembayaran
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <div id="productsSection" class="content-section">
+            <h3 style="margin-bottom: 20px; color: #4a5568;">Manajemen Produk</h3>
+            <div class="product-form">
+                <div class="form-group">
+                    <label>Nama Produk</label>
+                    <input type="text" id="productName" placeholder="Masukkan nama produk">
+                </div>
+                <div class="form-group">
+                    <label>Harga</label>
+                    <input type="number" id="productPrice" placeholder="Masukkan harga">
+                </div>
+                <div class="form-group">
+                    <label>Stok</label>
+                    <input type="number" id="productStock" placeholder="Masukkan jumlah stok">
+                </div>
+                <div class="form-group">
+                    <label>Kategori</label>
+                    <select id="productCategory">
+                        <option value="makanan">Makanan</option>
+                        <option value="minuman">Minuman</option>
+                        <option value="snack">Snack</option>
+                        <option value="lainnya">Lainnya</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button class="btn btn-primary" onclick="addProduct()" id="addProductBtn">Tambah Produk</button>
+                </div>
+            </div>
+            
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama</th>
+                        <th>Harga</th>
+                        <th>Stok</th>
+                        <th>Kategori</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="productTableBody">
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            <div class="loading">
+                                <div class="spinner"></div>
+                                Memuat data produk...
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Inventory Section -->
+        <div id="inventorySection" class="content-section">
+            <h3 style="margin-bottom: 20px; color: #4a5568;">Inventori & Stok</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 15px; text-align: center;">
+                    <h3>Total Produk</h3>
+                    <h1 id="totalProducts">-</h1>
+                </div>
+                <div style="background: linear-gradient(135deg, #38a169 0%, #2f855a 100%); color: white; padding: 30px; border-radius: 15px; text-align: center;">
+                    <h3>Stok Tersedia</h3>
+                    <h1 id="totalStock">-</h1>
+                </div>
+                <div style="background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%); color: white; padding: 30px; border-radius: 15px; text-align: center;">
+                    <h3>Stok Habis</h3>
+                    <h1 id="outOfStock">-</h1>
+                </div>
+            </div>
+            
+            <h4 style="color: #4a5568; margin-bottom: 15px;">Produk dengan Stok Rendah</h4>
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th>Nama Produk</th>
+                        <th>Stok Saat Ini</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="lowStockTableBody">
+                    <tr>
+                        <td colspan="4" class="text-center">
+                            <div class="loading">
+                                <div class="spinner"></div>
+                                Memuat data inventori...
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Reports Section -->
+        <div id="reportsSection" class="content-section">
+            <h3 style="margin-bottom: 20px; color: #4a5568;">Laporan Penjualan</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 15px; text-align: center;">
+                    <h3>Penjualan Hari Ini</h3>
+                    <h1 id="todaySales">-</h1>
+                </div>
+                <div style="background: linear-gradient(135deg, #38a169 0%, #2f855a 100%); color: white; padding: 30px; border-radius: 15px; text-align: center;">
+                    <h3>Total Transaksi</h3>
+                    <h1 id="totalTransactions">-</h1>
+                </div>
+                <div style="background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%); color: white; padding: 30px; border-radius: 15px; text-align: center;">
+                    <h3>Rata-rata per Transaksi</h3>
+                    <h1 id="avgTransaction">-</h1>
+                </div>
+            </div>
+            
+            <h4 style="color: #4a5568; margin-bottom: 15px;">Riwayat Transaksi</h4>
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th>No. Transaksi</th>
+                        <th>Tanggal</th>
+                        <th>Waktu</th>
+                        <th>Total</th>
+                        <th>Kasir</th>
+                        <th>Items</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionTableBody">
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            <div class="loading">
+                                <div class="spinner"></div>
+                                Memuat data transaksi...
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Shift Section -->
+        <div id="shiftSection" class="content-section">
+            <h3 style="margin-bottom: 20px; color: #4a5568;">Manajemen Shift</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                <div>
+                    <h4 style="color: #4a5568; margin-bottom: 15px;">Shift Saat Ini</h4>
+                    <div style="background: #f7fafc; padding: 30px; border-radius: 15px; border: 2px solid #e2e8f0;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                            <span><strong>Status:</strong></span>
+                            <span id="shiftStatus" style="color: #38a169; font-weight: 600;">Aktif</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                            <span><strong>Mulai:</strong></span>
+                            <span id="shiftStart">-</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                            <span><strong>Kasir:</strong></span>
+                            <span id="shiftCashier">-</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+                            <span><strong>Total Penjualan:</strong></span>
+                            <span id="shiftSales" style="color: #667eea; font-weight: 700;">Rp 0</span>
+                        </div>
+                        <button class="btn" style="background: #e53e3e; color: white; width: 100%;" onclick="closeShift()">
+                            Tutup Shift
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="color: #4a5568; margin-bottom: 15px;">Ringkasan Shift</h4>
+                    <div style="background: #f7fafc; padding: 30px; border-radius: 15px; border: 2px solid #e2e8f0;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                            <span>Kas Awal:</span>
+                            <span>Rp 500.000</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                            <span>Penjualan:</span>
+                            <span id="shiftSalesTotal">Rp 0</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                            <span>Kas Akhir:</span>
+                            <span id="finalCash">Rp 500.000</span>
+                        </div>
+                        <hr style="margin: 20px 0;">
+                        <div style="display: flex; justify-content: space-between; font-weight: 700; color: #667eea;">
+                            <span>Total Transaksi:</span>
+                            <span id="shiftTransactionCount">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Receipt Modal -->
+    <div id="receiptModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Struk Belanja</h2>
+                <span class="close" onclick="closeReceiptModal()">&times;</span>
+            </div>
+            <div class="receipt" id="receiptContent">
+                <!-- Receipt content will be generated here -->
+            </div>
+            <div class="text-center mt-20">
+                <button class="btn btn-primary" onclick="printReceipt()">🖨️ Cetak Struk</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =============================================================================
+        // APPLICATION STATE & CONFIG
+        // =============================================================================
+        
+        let currentUser = null;
+        let userRole = null;
+        let cart = [];
+        let products = [];
+        let transactions = [];
+        let currentShift = null;
+        let dailySales = 0;
+        let isOnline = false;
+        
+        // IMPORTANT: Replace this with your Google Apps Script Web App URL
+        const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwKta8MQrwArLQqByqzkB64IS9JOvkKa4ZV_b6lclRHgdQpxCFN7mJQ1wQ2Y6JojxkH/exec';
+        
+        // Demo data untuk fallback offline mode
+        const demoUsers = {
+            'owner': { password: 'owner123', role: 'Pemilik Toko', permissions: ['all'] },
+            'admin': { password: 'admin123', role: 'Admin Gudang', permissions: ['products', 'inventory', 'reports'] },
+            'kasir': { password: 'kasir123', role: 'Penjaga Toko', permissions: ['pos', 'shift'] }
+        };
+
+        const demoProducts = [
+            { id: 1, name: 'Beras Premium 5kg', price: 75000, stock: 20, category: 'makanan' },
+            { id: 2, name: 'Minyak Goreng 2L', price: 32000, stock: 15, category: 'makanan' },
+            { id: 3, name: 'Gula Pasir 1kg', price: 18000, stock: 25, category: 'makanan' },
+            { id: 4, name: 'Teh Botol Sosro', price: 4500, stock: 30, category: 'minuman' },
+            { id: 5, name: 'Indomie Goreng', price: 3500, stock: 50, category: 'makanan' },
+            { id: 6, name: 'Aqua 600ml', price: 3000, stock: 40, category: 'minuman' },
+            { id: 7, name: 'Chitato', price: 8500, stock: 20, category: 'snack' },
+            { id: 8, name: 'Kopi ABC Susu', price: 2500, stock: 35, category: 'minuman' }
+        ];
+
+        // =============================================================================
+        // GOOGLE APPS SCRIPT API FUNCTIONS
+        // =============================================================================
+
+        async function callGASAPI(action, data = {}) {
+            try {
+                // Check if URL is configured
+                if (GAS_WEB_APP_URL.includes('xxxxxxxxxxxx')) {
+                    throw new Error('Google Apps Script URL not configured');
+                }
+
+                const payload = { action, ...data };
+                
+                showLoading(true);
+                
+                const response = await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload),
+                    mode: 'cors'
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                
+                // Update connection status
+                setConnectionStatus(true);
+                
+                return result;
+                
+            } catch (error) {
+                console.warn('GAS API call failed:', error.message);
+                
+                // Update connection status
+                setConnectionStatus(false);
+                
+                // Fallback to demo mode
+                return await handleDemoMode(action, data);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        async function handleDemoMode(action, data) {
+            // Simulate network delay
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            switch (action) {
+                case 'authenticate':
+                    const user = demoUsers[data.username];
+                    if (user && user.password === data.password) {
+                        return {
+                            success: true,
+                            user: {
+                                username: data.username,
+                                role: user.role,
+                                fullName: data.username.charAt(0).toUpperCase() + data.username.slice(1)
+                            }
+                        };
+                    }
+                    return { success: false, message: 'Username atau password salah' };
+                
+                case 'getProducts':
+                    return { success: true, data: products };
+                
+                case 'addProduct':
+                    const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
+                    const newProduct = { id: newId, ...data.productData };
+                    products.push(newProduct);
+                    return { success: true, message: 'Produk berhasil ditambahkan', product: newProduct };
+                
+                case 'updateProduct':
+                    const productIndex = products.findIndex(p => p.id == data.productId);
+                    if (productIndex !== -1) {
+                        products[productIndex] = { ...products[productIndex], ...data.productData };
+                        return { success: true, message: 'Produk berhasil diupdate' };
+                    }
+                    return { success: false, message: 'Produk tidak ditemukan' };
+                
+                case 'deleteProduct':
+                    const deleteIndex = products.findIndex(p => p.id == data.productId);
+                    if (deleteIndex !== -1) {
+                        products.splice(deleteIndex, 1);
+                        return { success: true, message: 'Produk berhasil dihapus' };
+                    }
+                    return { success: false, message: 'Produk tidak ditemukan' };
+                
+                case 'processTransaction':
+                    const transactionId = 'TRX' + Date.now();
+                    const transaction = {
+                        transactionId,
+                        date: new Date().toLocaleDateString('id-ID'),
+                        time: new Date().toLocaleTimeString('id-ID'),
+                        cashier: currentUser,
+                        itemCount: data.transactionData.items.length,
+                        subtotal: data.transactionData.subtotal,
+                        tax: data.transactionData.tax,
+                        total: data.transactionData.total
+                    };
+                    transactions.unshift(transaction);
+                    dailySales += data.transactionData.total;
+                    
+                    // Update stock
+                    data.transactionData.items.forEach(item => {
+                        const product = products.find(p => p.id === item.id);
+                        if (product) {
+                            product.stock -= item.quantity;
+                        }
+                    });
+                    
+                    return { success: true, message: 'Transaksi berhasil diproses', transactionId };
+                
+                case 'getTransactions':
+                    return { success: true, data: transactions.slice(0, data.limit || 50) };
+                
+                case 'getDailySalesReport':
+                    return { 
+                        success: true, 
+                        data: {
+                            totalSales: dailySales,
+                            transactionCount: transactions.length,
+                            avgTransaction: transactions.length > 0 ? dailySales / transactions.length : 0,
+                            date: new Date().toLocaleDateString('id-ID')
+                        }
+                    };
+                
+                case 'getLowStockProducts':
+                    const threshold = data.threshold || 10;
+                    const lowStockProducts = products.filter(p => p.stock <= threshold);
+                    return { success: true, data: lowStockProducts };
+                
+                case 'getInventoryStats':
+                    return { 
+                        success: true, 
+                        data: {
+                            totalProducts: products.length,
+                            totalStock: products.reduce((sum, p) => sum + p.stock, 0),
+                            outOfStock: products.filter(p => p.stock === 0).length
+                        }
+                    };
+                
+                case 'testConnection':
+                    return { 
+                        success: true, 
+                        message: 'Koneksi berhasil (Demo Mode)',
+                        timestamp: new Date()
+                    };
+                
+                default:
+                    return { success: true, data: [] };
+            }
+        }
+
+        // =============================================================================
+        // UI HELPER FUNCTIONS
+        // =============================================================================
+
+        function showAlert(message, type = 'info', containerId = 'globalAlert') {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            const alertClass = type === 'success' ? 'alert-success' : 
+                             type === 'error' ? 'alert-error' : 
+                             type === 'warning' ? 'alert-warning' : 'alert-success';
+            
+            container.innerHTML = `<div class="alert ${alertClass}">${message}</div>`;
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+
+        function showLoading(show, text = 'Memproses...') {
+            // Could implement a global loading indicator here
+        }
+
+        function setConnectionStatus(online) {
+            isOnline = online;
+            const statusElement = document.getElementById('connectionStatus');
+            if (online) {
+                statusElement.className = 'connection-status status-online';
+                statusElement.textContent = '🟢 Online';
+            } else {
+                statusElement.className = 'connection-status status-offline';
+                statusElement.textContent = '🔴 Demo Mode';
+            }
+        }
+
+        function formatRupiah(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // =============================================================================
+        // AUTHENTICATION
+        // =============================================================================
+
+        async function login() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+
+            if (!username || !password) {
+                showAlert('Harap masukkan username dan password', 'error', 'loginAlert');
+                return;
+            }
+
+            try {
+                loginBtn.disabled = true;
+                loginBtn.textContent = 'Memproses...';
+                
+                const result = await callGASAPI('authenticate', { username, password });
+                
+                if (result.success) {
+                    currentUser = result.user.username;
+                    userRole = result.user.role;
+                    
+                    document.getElementById('currentUser').textContent = result.user.fullName;
+                    document.getElementById('userRole').textContent = result.user.role;
+                    
+                    document.getElementById('loginScreen').classList.add('hidden');
+                    document.getElementById('mainApp').classList.remove('hidden');
+                    
+                    setupUserPermissions();
+                    await loadInitialData();
+                    
+                    showAlert(`Selamat datang, ${result.user.fullName}!`, 'success');
+                } else {
+                    showAlert(result.message || 'Login gagal', 'error', 'loginAlert');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showAlert('Terjadi kesalahan saat login', 'error', 'loginAlert');
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Masuk';
+            }
+        }
+
+        function logout() {
+            if (!confirm('Yakin ingin keluar?')) return;
+            
+            currentUser = null;
+            userRole = null;
+            cart = [];
+            
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('loginAlert').innerHTML = '';
+            document.getElementById('globalAlert').innerHTML = '';
+            
+            // Reset to first tab
+            showSection('pos');
+        }
+
+        function setupUserPermissions() {
+            const allTabs = ['productsTab', 'inventoryTab', 'reportsTab', 'shiftTab'];
+            
+            // Reset all tabs to visible first
+            allTabs.forEach(tabId => {
+                document.getElementById(tabId).style.display = 'flex';
+            });
+            
+            if (userRole === 'Penjaga Toko') {
+                // Kasir hanya bisa akses POS dan Shift
+                ['productsTab', 'inventoryTab', 'reportsTab'].forEach(tabId => {
+                    document.getElementById(tabId).style.display = 'none';
+                });
+            } else if (userRole === 'Admin Gudang') {
+                // Admin gudang tidak bisa akses Shift
+                document.getElementById('shiftTab').style.display = 'none';
+            }
+            // Pemilik toko bisa akses semua
+        }
+
+        // =============================================================================
+        // DATA LOADING
+        // =============================================================================
+
+        async function loadInitialData() {
+            try {
+                await Promise.all([
+                    loadProducts(),
+                    loadTransactions(),
+                    loadReports(),
+                    updateInventoryStats()
+                ]);
+            } catch (error) {
+                console.error('Error loading initial data:', error);
+                showAlert('Beberapa data mungkin tidak ter-update', 'warning');
+            }
+        }
+
+        // =============================================================================
+        // NAVIGATION
+        // =============================================================================
+
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(section + 'Section').classList.add('active');
+            event.target.classList.add('active');
+            
+            // Load section-specific data
+            switch(section) {
+                case 'inventory':
+                    updateInventoryStats();
+                    break;
+                case 'reports':
+                    loadReports();
+                    break;
+                case 'products':
+                    loadProducts();
+                    break;
+            }
+        }
+
+        // =============================================================================
+        // PRODUCT MANAGEMENT
+        // =============================================================================
+
+        async function loadProducts() {
+            try {
+                const result = await callGASAPI('getProducts');
+                if (result.success) {
+                    products = result.data;
+                    displayProducts();
+                    displayProductTable();
+                } else {
+                    showAlert('Gagal memuat produk: ' + result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error loading products:', error);
+                showAlert('Terjadi kesalahan saat memuat produk', 'error');
+            }
+        }
+
+        function displayProducts() {
+            const productGrid = document.getElementById('productGrid');
+            
+            if (products.length === 0) {
+                productGrid.innerHTML = '<div class="text-center" style="color: #718096; padding: 40px;">Tidak ada produk</div>';
+                return;
+            }
+            
+            productGrid.innerHTML = products.map(product => {
+                const stockClass = product.stock === 0 ? 'out' : product.stock <= 10 ? 'low' : '';
+                const cardClass = product.stock === 0 ? 'product-card out-of-stock' : 'product-card';
+                
+                return `
+                    <div class="${cardClass}" onclick="addToCart(${product.id})">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">${formatRupiah(product.price)}</div>
+                        <div class="product-stock ${stockClass}">
+                            Stok: ${product.stock}
+                            ${product.stock === 0 ? '(Habis)' : product.stock <= 10 ? '(Rendah)' : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterProducts() {
+            const searchTerm = document.getElementById('productSearchInput').value.toLowerCase();
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(searchTerm) ||
+                product.category.toLowerCase().includes(searchTerm)
+            );
+            
+            const productGrid = document.getElementById('productGrid');
+            
+            if (filteredProducts.length === 0) {
+                productGrid.innerHTML = '<div class="text-center" style="color: #718096; padding: 40px;">Produk tidak ditemukan</div>';
+                return;
+            }
+            
+            productGrid.innerHTML = filteredProducts.map(product => {
+                const stockClass = product.stock === 0 ? 'out' : product.stock <= 10 ? 'low' : '';
+                const cardClass = product.stock === 0 ? 'product-card out-of-stock' : 'product-card';
+                
+                return `
+                    <div class="${cardClass}" onclick="addToCart(${product.id})">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">${formatRupiah(product.price)}</div>
+                        <div class="product-stock ${stockClass}">
+                            Stok: ${product.stock}
+                            ${product.stock === 0 ? '(Habis)' : product.stock <= 10 ? '(Rendah)' : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function displayProductTable() {
+            const tbody = document.getElementById('productTableBody');
+            
+            if (products.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center">Tidak ada produk</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = products.map(product => `
+                <tr>
+                    <td>${product.id}</td>
+                    <td>${product.name}</td>
+                    <td>${formatRupiah(product.price)}</td>
+                    <td>${product.stock}</td>
+                    <td>${product.category}</td>
+                    <td>
+                        <button class="btn-edit" onclick="editProduct(${product.id})">Edit</button>
+                        <button class="btn-delete" onclick="deleteProduct(${product.id})">Hapus</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function addProduct() {
+            const name = document.getElementById('productName').value.trim();
+            const price = parseInt(document.getElementById('productPrice').value);
+            const stock = parseInt(document.getElementById('productStock').value);
+            const category = document.getElementById('productCategory').value;
+            const addBtn = document.getElementById('addProductBtn');
+
+            if (!name || !price || isNaN(price) || !stock || isNaN(stock) || price <= 0 || stock < 0) {
+                showAlert('Harap lengkapi semua field dengan benar', 'error');
+                return;
+            }
+
+            try {
+                addBtn.disabled = true;
+                addBtn.textContent = 'Menambah...';
+                
+                const result = await callGASAPI('addProduct', {
+                    productData: { name, price, stock, category }
+                });
+
+                if (result.success) {
+                    showAlert(result.message, 'success');
+                    clearProductForm();
+                    await loadProducts();
+                } else {
+                    showAlert(result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error adding product:', error);
+                showAlert('Terjadi kesalahan saat menambah produk', 'error');
+            } finally {
+                addBtn.disabled = false;
+                addBtn.textContent = 'Tambah Produk';
+            }
+        }
+
+        function clearProductForm() {
+            document.getElementById('productName').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('productStock').value = '';
+            document.getElementById('productCategory').value = 'makanan';
+        }
+
+        async function editProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const name = prompt('Nama Produk:', product.name);
+            if (name === null) return;
+
+            const price = prompt('Harga:', product.price);
+            if (price === null) return;
+
+            const stock = prompt('Stok:', product.stock);
+            if (stock === null) return;
+
+            const category = prompt('Kategori:', product.category);
+            if (category === null) return;
+
+            const parsedPrice = parseInt(price);
+            const parsedStock = parseInt(stock);
+
+            if (!name.trim() || isNaN(parsedPrice) || isNaN(parsedStock) || parsedPrice <= 0 || parsedStock < 0) {
+                showAlert('Data yang dimasukkan tidak valid', 'error');
+                return;
+            }
+
+            try {
+                const result = await callGASAPI('updateProduct', {
+                    productId,
+                    productData: { 
+                        name: name.trim(), 
+                        price: parsedPrice, 
+                        stock: parsedStock, 
+                        category 
+                    }
+                });
+
+                if (result.success) {
+                    showAlert(result.message, 'success');
+                    await loadProducts();
+                } else {
+                    showAlert(result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error updating product:', error);
+                showAlert('Terjadi kesalahan saat mengupdate produk', 'error');
+            }
+        }
+
+        async function deleteProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            if (!confirm(`Yakin ingin menghapus produk "${product.name}"?`)) return;
+
+            try {
+                const result = await callGASAPI('deleteProduct', { productId });
+
+                if (result.success) {
+                    showAlert(result.message, 'success');
+                    await loadProducts();
+                } else {
+                    showAlert(result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting product:', error);
+                showAlert('Terjadi kesalahan saat menghapus produk', 'error');
+            }
+        }
+
+        // =============================================================================
+        // CART MANAGEMENT
+        // =============================================================================
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product || product.stock === 0) {
+                showAlert('Produk tidak tersedia atau stok habis', 'warning');
+                return;
+            }
+
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                if (existingItem.quantity < product.stock) {
+                    existingItem.quantity++;
+                } else {
+                    showAlert('Stok tidak mencukupi', 'warning');
+                    return;
+                }
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1
+                });
+            }
+
+            updateCartDisplay();
+            showAlert(`${product.name} ditambahkan ke keranjang`, 'success');
+        }
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="text-center" style="color: #718096; padding: 40px;">Keranjang kosong</div>';
+                cartTotal.style.display = 'none';
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">${formatRupiah(item.price)}</div>
+                        <div class="cart-item-qty">
+                            <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <input type="number" class="qty-input" value="${item.quantity}" 
+                                   onchange="setQuantity(${item.id}, this.value)" min="1">
+                            <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="text-align: right; margin-bottom: 10px; font-weight: 600;">${formatRupiah(item.price * item.quantity)}</div>
+                        <button class="btn-remove" onclick="removeFromCart(${item.id})">Hapus</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Calculate totals
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * 0.1;
+            const total = subtotal + tax;
+
+            document.getElementById('subtotal').textContent = formatRupiah(subtotal);
+            document.getElementById('tax').textContent = formatRupiah(tax);
+            document.getElementById('total').textContent = formatRupiah(total);
+
+            cartTotal.style.display = 'block';
+            checkoutBtn.disabled = false;
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            const product = products.find(p => p.id === productId);
+            
+            if (!item || !product) return;
+
+            const newQuantity = item.quantity + change;
+            
+            if (newQuantity <= 0) {
+                removeFromCart(productId);
+            } else if (newQuantity <= product.stock) {
+                item.quantity = newQuantity;
+                updateCartDisplay();
+            } else {
+                showAlert('Stok tidak mencukupi', 'warning');
+            }
+        }
+
+        function setQuantity(productId, quantity) {
+            const item = cart.find(item => item.id === productId);
+            const product = products.find(p => p.id === productId);
+            
+            if (!item || !product) return;
+
+            const qty = parseInt(quantity);
+            
+            if (isNaN(qty) || qty <= 0) {
+                removeFromCart(productId);
+            } else if (qty <= product.stock) {
+                item.quantity = qty;
+                updateCartDisplay();
+            } else {
+                showAlert('Stok tidak mencukupi', 'warning');
+                updateCartDisplay(); // Reset display
+            }
+        }
+
+        function removeFromCart(productId) {
+            const item = cart.find(item => item.id === productId);
+            cart = cart.filter(item => item.id !== productId);
+            updateCartDisplay();
+            
+            if (item) {
+                showAlert(`${item.name} dihapus dari keranjang`, 'success');
+            }
+        }
+
+        // =============================================================================
+        // CHECKOUT PROCESS
+        // =============================================================================
+
+        async function checkout() {
+            if (cart.length === 0) return;
+
+            if (!confirm('Proses pembayaran sekarang?')) return;
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * 0.1;
+            const total = subtotal + tax;
+
+            try {
+                const checkoutBtn = document.getElementById('checkoutBtn');
+                checkoutBtn.disabled = true;
+                checkoutBtn.textContent = 'Memproses...';
+
+                const result = await callGASAPI('processTransaction', {
+                    transactionData: {
+                        items: cart,
+                        subtotal,
+                        tax,
+                        total,
+                        cashier: currentUser
+                    }
+                });
+
+                if (result.success) {
+                    showReceipt(result.transactionId, cart, subtotal, tax, total);
+                    cart = [];
+                    updateCartDisplay();
+                    await loadProducts(); // Refresh products to update stock
+                    await loadReports(); // Update sales data
+                    showAlert('Transaksi berhasil diproses!', 'success');
+                } else {
+                    showAlert(result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Checkout error:', error);
+                showAlert('Terjadi kesalahan saat memproses transaksi', 'error');
+            } finally {
+                const checkoutBtn = document.getElementById('checkoutBtn');
+                checkoutBtn.disabled = false;
+                checkoutBtn.textContent = 'Proses Pembayaran';
+            }
+        }
+
+        function showReceipt(transactionId, items, subtotal, tax, total) {
+            const receiptContent = document.getElementById('receiptContent');
+            const now = new Date();
+            
+            receiptContent.innerHTML = `
+                <div class="receipt-header">
+                    <div class="store-name">🏪 TOKO KELONTONG</div>
+                    <div>Jl. Contoh No. 123</div>
+                    <div>Telp: 0123-456-789</div>
+                    <div>===========================</div>
+                    <div>${now.toLocaleDateString('id-ID')} ${now.toLocaleTimeString('id-ID')}</div>
+                    <div>Transaksi: ${transactionId}</div>
+                    <div>Kasir: ${currentUser}</div>
+                </div>
+                
+                <div class="receipt-items">
+                    ${items.map(item => `
+                        <div class="receipt-item">
+                            <div>${item.name}</div>
+                            <div>${item.quantity} x ${formatRupiah(item.price)}</div>
+                        </div>
+                        <div class="receipt-item">
+                            <div></div>
+                            <div>${formatRupiah(item.price * item.quantity)}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <div class="receipt-total">
+                    <div class="receipt-item">
+                        <span>Subtotal:</span>
+                        <span>${formatRupiah(subtotal)}</span>
+                    </div>
+                    <div class="receipt-item">
+                        <span>Pajak (10%):</span>
+                        <span>${formatRupiah(tax)}</span>
+                    </div>
+                    <div class="receipt-item" style="border-top: 1px dashed #000; padding-top: 10px; font-weight: bold;">
+                        <span>TOTAL:</span>
+                        <span>${formatRupiah(total)}</span>
+                    </div>
+                </div>
+                
+                <div class="text-center" style="margin-top: 30px; font-size: 14px;">
+                    <div>Terima kasih atas kunjungan Anda!</div>
+                    <div>Barang yang sudah dibeli tidak dapat ditukar</div>
+                </div>
+            `;
+            
+            document.getElementById('receiptModal').style.display = 'block';
+        }
+
+        function closeReceiptModal() {
+            document.getElementById('receiptModal').style.display = 'none';
+        }
+
+        function printReceipt() {
+            const receiptContent = document.getElementById('receiptContent').innerHTML;
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Struk Belanja</title>
+                        <style>
+                            body { font-family: 'Courier New', monospace; margin: 20px; }
+                            .receipt { max-width: 300px; margin: 0 auto; }
+                            .receipt-item { display: flex; justify-content: space-between; margin-bottom: 5px; }
+                            .text-center { text-align: center; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="receipt">${receiptContent}</div>
+                    </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // =============================================================================
+        // REPORTS & ANALYTICS
+        // =============================================================================
+
+        async function loadTransactions() {
+            try {
+                const result = await callGASAPI('getTransactions', { limit: 50 });
+                if (result.success) {
+                    transactions = result.data;
+                    displayTransactions();
+                }
+            } catch (error) {
+                console.error('Error loading transactions:', error);
+            }
+        }
+
+        function displayTransactions() {
+            const tbody = document.getElementById('transactionTableBody');
+            
+            if (transactions.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center">Belum ada transaksi</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = transactions.map(transaction => `
+                <tr>
+                    <td>${transaction.transactionId}</td>
+                    <td>${transaction.date}</td>
+                    <td>${transaction.time}</td>
+                    <td>${formatRupiah(transaction.total)}</td>
+                    <td>${transaction.cashier}</td>
+                    <td>${transaction.itemCount}</td>
+                </tr>
+            `).join('');
+        }
+
+        async function loadReports() {
+            try {
+                const result = await callGASAPI('getDailySalesReport');
+                if (result.success) {
+                    const data = result.data;
+                    document.getElementById('todaySales').textContent = formatRupiah(data.totalSales);
+                    document.getElementById('totalTransactions').textContent = data.transactionCount;
+                    document.getElementById('avgTransaction').textContent = formatRupiah(data.avgTransaction);
+                    
+                    // Update shift sales
+                    document.getElementById('shiftSales').textContent = formatRupiah(data.totalSales);
+                    document.getElementById('shiftSalesTotal').textContent = formatRupiah(data.totalSales);
+                    document.getElementById('shiftTransactionCount').textContent = data.transactionCount;
+                }
+            } catch (error) {
+                console.error('Error loading reports:', error);
+            }
+        }
+
+        // =============================================================================
+        // INVENTORY MANAGEMENT
+        // =============================================================================
+
+        async function updateInventoryStats() {
+            try {
+                const result = await callGASAPI('getInventoryStats');
+                if (result.success) {
+                    const data = result.data;
+                    document.getElementById('totalProducts').textContent = data.totalProducts;
+                    document.getElementById('totalStock').textContent = data.totalStock;
+                    document.getElementById('outOfStock').textContent = data.outOfStock;
+                }
+
+                // Load low stock products
+                const lowStockResult = await callGASAPI('getLowStockProducts', { threshold: 10 });
+                if (lowStockResult.success) {
+                    displayLowStockProducts(lowStockResult.data);
+                }
+            } catch (error) {
+                console.error('Error updating inventory stats:', error);
+            }
+        }
+
+        function displayLowStockProducts(lowStockProducts) {
+            const tbody = document.getElementById('lowStockTableBody');
+            
+            if (lowStockProducts.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="text-center">Semua produk stoknya aman</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = lowStockProducts.map(product => `
+                <tr>
+                    <td>${product.name}</td>
+                    <td>${product.stock}</td>
+                    <td>
+                        <span style="color: ${product.stock === 0 ? '#e53e3e' : '#f6ad55'}; font-weight: 600;">
+                            ${product.stock === 0 ? 'Habis' : 'Stok Rendah'}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn-edit" onclick="restockProduct(${product.id})">Restock</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function restockProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const newStock = prompt(`Tambah stok untuk ${product.name}:`, '10');
+            if (newStock === null) return;
+
+            const additionalStock = parseInt(newStock);
+            if (isNaN(additionalStock) || additionalStock <= 0) {
+                showAlert('Jumlah stok tidak valid', 'error');
+                return;
+            }
+
+            try {
+                const result = await callGASAPI('updateProduct', {
+                    productId,
+                    productData: {
+                        name: product.name,
+                        price: product.price,
+                        stock: product.stock + additionalStock,
+                        category: product.category
+                    }
+                });
+
+                if (result.success) {
+                    showAlert(`Stok ${product.name} berhasil ditambah ${additionalStock} unit`, 'success');
+                    await loadProducts();
+                    updateInventoryStats();
+                } else {
+                    showAlert(result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error restocking product:', error);
+                showAlert('Terjadi kesalahan saat menambah stok', 'error');
+            }
+        }
+
+        // =============================================================================
+        // SHIFT MANAGEMENT
+        // =============================================================================
+
+        function closeShift() {
+            if (!confirm('Yakin ingin menutup shift?')) return;
+            
+            showAlert('Shift ditutup. Ringkasan telah disimpan.', 'success');
+            
+            // Reset shift displays
+            document.getElementById('shiftSales').textContent = 'Rp 0';
+            document.getElementById('shiftSalesTotal').textContent = 'Rp 0';
+            document.getElementById('shiftTransactionCount').textContent = '0';
+            document.getElementById('finalCash').textContent = 'Rp 500.000';
+        }
+
+        // =============================================================================
+        // INITIALIZATION
+        // =============================================================================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize with demo data for offline mode
+            products = [...demoProducts];
+            
+            // Set initial connection status
+            setConnectionStatus(false);
+            
+            // Setup initial shift info
+            document.getElementById('shiftStart').textContent = new Date().toLocaleString('id-ID');
+            document.getElementById('shiftCashier').textContent = 'System User';
+            
+            // Setup event listeners for Enter key
+            document.getElementById('username').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') login();
+            });
+            
+            document.getElementById('password').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') login();
+            });
+            
+            // Close modal when clicking outside
+            window.onclick = function(event) {
+                const modal = document.getElementById('receiptModal');
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            }
+
+            // Test connection on load
+            testConnection();
+            
+            // Display initial products
+            displayProducts();
+        });
+
+        async function testConnection() {
+            try {
+                const result = await callGASAPI('testConnection');
+                if (result.success) {
+                    console.log('✅ Connected to Google Sheets:', result.message);
+                } else {
+                    console.log('⚠️ Running in demo mode');
+                }
+            } catch (error) {
+                console.log('⚠️ Running in demo mode:', error.message);
+            }
+        }
+    </script>
+</body>
+</html>
